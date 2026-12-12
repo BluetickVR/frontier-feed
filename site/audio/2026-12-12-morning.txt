@@ -1,0 +1,15 @@
+Good morning Anshul, here's what matters today. 
+
+Let's kick things off with some fascinating computer vision research out of Hugging Face called OmniDiMM, which bridges one, two, and three-dimensional modalities in a single model. Since PropViz deals heavily with spatial data and property visualization, this any-to-any multimodal approach could give us a fresh architectural blueprint for handling complex real estate assets that exist in a physical three-dimensional world. 
+
+Moving on to another interesting paper called EffiMem, which tackles efficient multimodal agent memory through joint fidelity and cache optimization. As we scale our AI agents at PropViz to handle longer user sessions and historical visual data, managing key-value cache and execution costs is going to be critical for keeping our infrastructure lean post-acquisition. 
+
+Also worth noting in the research space is a new paper on preserving task principles in recursive self-play, which looks at how language models improve through iterative task generation without losing their core objectives. This is particularly relevant for us as we build more autonomous systems that need to refine their own real estate workflows without drifting from safety and accuracy guidelines. 
+
+On the development tooling front, Anthropic has just dropped v2.1.346 of Claude Code, which introduces a new sandbox.allowNewRepositories setting for macOS allowing sandboxed commands to clone or create git repos locally. That should make local development and agentic coding workflows smoother for the engineering team as we integrate deeper into the MagicBricks ecosystem. 
+
+Staying with agent developments, Jason Liu posted on Twitter looking for an introduction to xqc to show off Astra's new capabilities and help him prompt. It is a good reminder of how rapidly public perception and influencer adoption of agentic interfaces are moving, and we should keep an eye on how these consumer-facing capabilities might influence user expectations for PropViz products. 
+
+Finally, Nous Research announced a redesigned Hermes Desktop app packed with new features, customization enhancements, and performance upgrades to accelerate agent work. Desktop wrapper tools like this are becoming the primary interface for power users, and watching how they package local performance upgrades gives us some good UX patterns to consider for our own desktop and web offerings. 
+
+That's your briefing. Have a good one.
