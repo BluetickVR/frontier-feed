@@ -1,0 +1,17 @@
+Good morning Anshul, here's what matters today. 
+
+Let's kick things off with GitHub trends, where Google just dropped GNM, an open ecosystem of parametric human models and perception stacks starting with GNM Head. For PropViz, as we lean further into immersive 3D property tours and digital twins, having robust, open parametric human models could be a game changer for populating virtual spaces with realistic avatars. 
+
+Moving on to developer tools, OpenBB has hit over seventy-six thousand stars on their open data platform for analysts, quants, and AI agents. It is worth keeping an eye on how they structure financial and real estate market data ingestion, which could give us some architectural inspiration for our own analytics pipelines post-acquisition. 
+
+Also worth noting in the open source space is qmd, a mini TypeScript CLI search engine designed for local docs, knowledge bases, and meeting notes. Since keeping internal engineering knowledge searchable and local is always a headache, this might be a neat tool to trial for our internal team documentation. 
+
+Sticking with local-first tools, NeoRead is a TypeScript-based EPUB and PDF reader featuring layout-aware translation, local OCR, and source-grounded AI reading. Given how much technical paper reading and documentation processing you and the team do, having a privacy-first, local reader that actually understands layout could streamline your research workflow. 
+
+Over on the release front, Anthropic pushed out Claude Code version 2.1.353, bringing general availability for skills sourced from MCP servers and adding earlier results to JSON output formats. If you are using Claude Code for agentic workflows or automated refactoring, these MCP improvements make it much easier to plug in custom data sources. 
+
+Twitter intelligence brought some clarity on Google's current Gemini lineup from Phil Schmid, breaking down helium for fast chat, neon for coding, carbon for deep debugging, and titanium for frontier cyber. Knowing the exact specialization of these models helps us map out our multi-model strategy as we benchmark different LLMs for PropViz backend tasks. 
+
+Finally, looking at the latest arXiv papers, there is an interesting piece on Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety, which explores how adversaries decompose harmful requests across multiple turns to bypass model guardrails. As we build more autonomous agentic workflows for MagicBricks, understanding multi-turn prompt injection and adversarial drift is critical for keeping our customer-facing systems secure. 
+
+That's your briefing. Have a good one.

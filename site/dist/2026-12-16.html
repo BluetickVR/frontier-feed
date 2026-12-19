@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frontier Feed — Anshul's AI & 3D Intel</title>
+<style>
+  :root { --bg: #0a0a0a; --card: #141414; --border: #222; --text: #e0e0e0; --dim: #888; --accent: #4f9cf5; --high: #22c55e; --mid: #eab308; --low: #6b7280; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); max-width: 800px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.5rem; font-weight: 600; margin-bottom: 4px; }
+  .subtitle { color: var(--dim); font-size: 0.85rem; margin-bottom: 20px; }
+
+  /* Controls bar */
+  .controls { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+  .controls label { font-size: 0.75rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.5px; }
+  .filter-btn { background: none; border: 1px solid var(--border); color: var(--dim); padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; cursor: pointer; }
+  .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+  .filter-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+  .sort-select { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; }
+  .search-input { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 4px; font-size: 0.85rem; width: 180px; }
+  .search-input::placeholder { color: var(--dim); }
+  .stats { font-size: 0.75rem; color: var(--dim); margin-left: auto; }
+
+  /* Date nav */
+  .date-nav { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+  .date-nav a { color: var(--accent); text-decoration: none; font-size: 0.8rem; padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px; }
+  .date-nav a.active { background: var(--accent); color: #000; }
+
+  /* Audio */
+  .audio-player { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 20px; }
+  .audio-player h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .audio-player audio { width: 100%; height: 36px; }
+
+  /* Items */
+  .items-container { }
+  .item { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 10px; transition: opacity 0.15s; }
+  .item.hidden { display: none; }
+  .item-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .item-title { font-size: 0.95rem; font-weight: 500; flex: 1; }
+  .item-title a { color: var(--text); text-decoration: none; }
+  .item-title a:hover { color: var(--accent); }
+  .score { font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+  .score-high { background: #22c55e22; color: var(--high); }
+  .score-mid { background: #eab30822; color: var(--mid); }
+  .score-low { background: #6b728022; color: var(--low); }
+  .item-meta { font-size: 0.8rem; color: var(--dim); margin-top: 6px; display: flex; gap: 8px; align-items: center; }
+  .source-tag { font-size: 0.7rem; padding: 2px 6px; border-radius: 3px; background: #ffffff10; }
+  .source-tag.s-github_trending { border-left: 2px solid #f0883e; }
+  .source-tag.s-watchlist_twitter { border-left: 2px solid #1d9bf0; }
+  .source-tag.s-hf_papers { border-left: 2px solid #ff9d00; }
+  .source-tag.s-show_hn { border-left: 2px solid #ff6600; }
+  .source-tag.s-github_releases { border-left: 2px solid #8b5cf6; }
+  .item-why { font-size: 0.85rem; color: var(--dim); margin-top: 8px; font-style: italic; line-height: 1.4; }
+  .empty-state { color: var(--dim); text-align: center; padding: 60px 0; }
+  footer { text-align: center; color: var(--dim); font-size: 0.75rem; margin-top: 40px; padding: 20px 0; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<h1>Frontier Feed</h1>
+<p class="subtitle">AI & 3D intel — curated daily for PropViz</p>
+
+<div class="date-nav">
+
+<a href="index.html" >Dec 19</a>
+
+<a href="2026-12-18.html" >Dec 18</a>
+
+<a href="2026-12-17.html" >Dec 17</a>
+
+<a href="2026-12-16.html" class="active">Dec 16</a>
+
+<a href="2026-12-15.html" >Dec 15</a>
+
+<a href="2026-12-14.html" >Dec 14</a>
+
+<a href="2026-12-13.html" >Dec 13</a>
+
+<a href="2026-12-12.html" >Dec 12</a>
+
+<a href="2026-12-11.html" >Dec 11</a>
+
+<a href="2026-12-10.html" >Dec 10</a>
+
+<a href="2026-12-09.html" >Dec 09</a>
+
+<a href="2026-12-08.html" >Dec 08</a>
+
+<a href="2026-12-07.html" >Dec 07</a>
+
+<a href="2026-12-06.html" >Dec 06</a>
+
+</div>
+
+
+
+<div class="controls">
+  <label>Source:</label>
+  <button class="filter-btn active" data-source="all">All</button>
+  <button class="filter-btn" data-source="github_trending">GitHub</button>
+  <button class="filter-btn" data-source="watchlist_twitter">Twitter</button>
+  <button class="filter-btn" data-source="hf_papers">Papers</button>
+  <button class="filter-btn" data-source="show_hn">HN</button>
+  <button class="filter-btn" data-source="github_releases">Releases</button>
+  <label style="margin-left: 12px;">Sort:</label>
+  <select class="sort-select" id="sort-by">
+    <option value="score-desc">Score ↓</option>
+    <option value="score-asc">Score ↑</option>
+    <option value="source">Source</option>
+    <option value="title">Title A-Z</option>
+  </select>
+  <input type="text" class="search-input" id="search" placeholder="Search...">
+  <span class="stats" id="stats"></span>
+</div>
+
+<div class="items-container" id="items">
+
+<div class="item" data-source="github_trending" data-score="0.42" data-title="wagtail / wagtail">
+  <div class="item-header">
+    <div class="item-title"><a href="https://github.com/wagtail/wagtail" target="_blank">wagtail / wagtail</a></div>
+    <span class="score score-low">42</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-github_trending">github_trending</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="github_trending" data-score="0.42" data-title="ionic-team / ionic-framework">
+  <div class="item-header">
+    <div class="item-title"><a href="https://github.com/ionic-team/ionic-framework" target="_blank">ionic-team / ionic-framework</a></div>
+    <span class="score score-low">42</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-github_trending">github_trending</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="github_trending" data-score="0.42" data-title="sqfcyily / deva">
+  <div class="item-header">
+    <div class="item-title"><a href="https://github.com/sqfcyily/deva" target="_blank">sqfcyily / deva</a></div>
+    <span class="score score-low">42</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-github_trending">github_trending</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="github_trending" data-score="0.42" data-title="ardia-browser / ardia">
+  <div class="item-header">
+    <div class="item-title"><a href="https://github.com/ardia-browser/ardia" target="_blank">ardia-browser / ardia</a></div>
+    <span class="score score-low">42</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-github_trending">github_trending</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="github_trending" data-score="0.42" data-title="NextAgentX / qoder-trae-workbuddy-switch">
+  <div class="item-header">
+    <div class="item-title"><a href="https://github.com/NextAgentX/qoder-trae-workbuddy-switch" target="_blank">NextAgentX / qoder-trae-workbuddy-switch</a></div>
+    <span class="score score-low">42</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-github_trending">github_trending</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="From States to Transitions: Revisiting Representation Alignment in World-Action Models">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.24271" target="_blank">From States to Transitions: Revisiting Representation Alignment in World-Action Models</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="CutTex: Sharp Heat Kernel Textures via Learnable Cuts and Heights">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.07945" target="_blank">CutTex: Sharp Heat Kernel Textures via Learnable Cuts and Heights</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="Finding scientific opportunities for artificial intelligence">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.23625" target="_blank">Finding scientific opportunities for artificial intelligence</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="UniBody: One Decoder Is Enough for Label-Free Acceleration of SAM 3D Body">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.24195" target="_blank">UniBody: One Decoder Is Enough for Label-Free Acceleration of SAM 3D Body</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="AstroWM: Recursive World Modeling for Astronomical Transient Forecasting">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.24370" target="_blank">AstroWM: Recursive World Modeling for Astronomical Transient Forecasting</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="Poisson-Kernel Attention Initialization for Sparse MoE Pretraining">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.12933" target="_blank">Poisson-Kernel Attention Initialization for Sparse MoE Pretraining</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.24780" target="_blank">Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="Looped Delta N-gram: Recitation as the Address of a Forward-Written N-gram Memory">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.24932" target="_blank">Looped Delta N-gram: Recitation as the Address of a Forward-Written N-gram Memory</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="Hierarchical Policy Learning for Dexterous Manipulation: Status and Future">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.24999" target="_blank">Hierarchical Policy Learning for Dexterous Manipulation: Status and Future</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="Connecting the Dots: Turning Video Collections into Illustrated Learning Reports">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.21700" target="_blank">Connecting the Dots: Turning Video Collections into Illustrated Learning Reports</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="watchlist_twitter" data-score="0.4" data-title="@erikschluntz: "We" in technical writing:
+1800s: God and I
+1900s-2025: Fellow authors and I
+2025-&gt;: Claude and I">
+  <div class="item-header">
+    <div class="item-title"><a href="https://x.com/erikschluntz/status/2126011651950567555" target="_blank">@erikschluntz: "We" in technical writing:
+1800s: God and I
+1900s-2025: Fellow authors and I
+2025-&gt;: Claude and I</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-watchlist_twitter">watchlist_twitter</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="watchlist_twitter" data-score="0.4" data-title="@jxnlco: i think people are too focused on skydive being able to draw on the screen and not the fact that its 30x faster and vide...">
+  <div class="item-header">
+    <div class="item-title"><a href="https://x.com/jxnlco/status/2132890599863034258" target="_blank">@jxnlco: i think people are too focused on skydive being able to draw on the screen and not the fact that its 30x faster and vide...</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-watchlist_twitter">watchlist_twitter</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="Fish Audio Automatic Turn Detection Technical Report">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.21921" target="_blank">Fish Audio Automatic Turn Detection Technical Report</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="Visual Reasoning in Foundation Models: A Unified Decision-Theoretic Framework, Empirical Analysis, and Research Roadmap">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.20089" target="_blank">Visual Reasoning in Foundation Models: A Unified Decision-Theoretic Framework, Empirical Analysis, and Research Roadmap</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.18018" target="_blank">No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="EgoShift: Bounding the Action-Only Shortcut in Egocentric Spatial Updating for Vision-Language Models">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.20218" target="_blank">EgoShift: Bounding the Action-Only Shortcut in Egocentric Spatial Updating for Vision-Language Models</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="Rethinking Semantic Segmentation Strategies for Earth Observation Foundation Models">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.24482" target="_blank">Rethinking Semantic Segmentation Strategies for Earth Observation Foundation Models</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="AGX Cave: A Physics-Based Learning Framework for Autonomous Heavy Machinery and Mobile Robots">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.15111" target="_blank">AGX Cave: A Physics-Based Learning Framework for Autonomous Heavy Machinery and Mobile Robots</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.24280" target="_blank">More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.24625" target="_blank">CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="TileStream: A Codec-Guided Omni Model for Offline and Streaming Video Understanding">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.24502" target="_blank">TileStream: A Codec-Guided Omni Model for Offline and Streaming Video Understanding</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="IDEdit: IDentity-Preserving Post-Training for Faithful Video Editing">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.25016" target="_blank">IDEdit: IDentity-Preserving Post-Training for Faithful Video Editing</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="SkillRefiner: Offline Skill Refinement from Historical Agent Traces">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.22969" target="_blank">SkillRefiner: Offline Skill Refinement from Historical Agent Traces</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="Theta: A Foundation Model of Neural Networks">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.25075" target="_blank">Theta: A Foundation Model of Neural Networks</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="State-Aware Adaptive Task Synthesis for Goal-Oriented Multimodal Planning">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.12715" target="_blank">State-Aware Adaptive Task Synthesis for Goal-Oriented Multimodal Planning</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="Estimating LLM Serving Latency Near and Beyond the Training Data">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.25078" target="_blank">Estimating LLM Serving Latency Near and Beyond the Training Data</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="hf_papers" data-score="0.4" data-title="WildTrack3D: Metric 3D Tracking in the Wild">
+  <div class="item-header">
+    <div class="item-title"><a href="https://huggingface.co/papers/2612.12963" target="_blank">WildTrack3D: Metric 3D Tracking in the Wild</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-hf_papers">hf_papers</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="github_releases" data-score="0.4" data-title="anthropics/claude-code v2.1.350">
+  <div class="item-header">
+    <div class="item-title"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.350" target="_blank">anthropics/claude-code v2.1.350</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-github_releases">github_releases</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="github_releases" data-score="0.4" data-title="anthropics/claude-code v2.1.349">
+  <div class="item-header">
+    <div class="item-title"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349" target="_blank">anthropics/claude-code v2.1.349</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-github_releases">github_releases</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="watchlist_twitter" data-score="0.4" data-title="@rasbt: The LLM Memory Calculator has been one of the most visited resources in my LLM Gallery, so I gave it a visual overhaul t...">
+  <div class="item-header">
+    <div class="item-title"><a href="https://x.com/rasbt/status/2132484404379340963" target="_blank">@rasbt: The LLM Memory Calculator has been one of the most visited resources in my LLM Gallery, so I gave it a visual overhaul t...</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-watchlist_twitter">watchlist_twitter</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+<div class="item" data-source="watchlist_twitter" data-score="0.4" data-title="@rasbt: I’ve been seeing images and hype around Anthropic’s model 7’s that shows a relatively big leap in performance without Ch...">
+  <div class="item-header">
+    <div class="item-title"><a href="https://x.com/rasbt/status/2131404621071413378" target="_blank">@rasbt: I’ve been seeing images and hype around Anthropic’s model 7’s that shows a relatively big leap in performance without Ch...</a></div>
+    <span class="score score-low">40</span>
+  </div>
+  <div class="item-meta">
+    <span class="source-tag s-watchlist_twitter">watchlist_twitter</span>
+  </div>
+  
+  <div class="item-why">(scoring unavailable — defaulted)</div>
+  
+</div>
+
+</div>
+
+
+
+<footer>frontier-feed — auto-generated daily at 06:45 IST</footer>
+
+<script>
+const items = document.querySelectorAll('.item');
+const filterBtns = document.querySelectorAll('.filter-btn');
+const sortSelect = document.getElementById('sort-by');
+const searchInput = document.getElementById('search');
+const statsEl = document.getElementById('stats');
+const container = document.getElementById('items');
+
+let activeSource = 'all';
+
+function updateStats() {
+  const visible = document.querySelectorAll('.item:not(.hidden)').length;
+  statsEl.textContent = `${visible}/${items.length}`;
+}
+
+function applyFilters() {
+  const q = searchInput.value.toLowerCase();
+  items.forEach(el => {
+    const matchSource = activeSource === 'all' || el.dataset.source === activeSource;
+    const matchSearch = !q || el.textContent.toLowerCase().includes(q);
+    el.classList.toggle('hidden', !(matchSource && matchSearch));
+  });
+  updateStats();
+}
+
+function applySort() {
+  const val = sortSelect.value;
+  const arr = Array.from(items);
+  arr.sort((a, b) => {
+    if (val === 'score-desc') return parseFloat(b.dataset.score) - parseFloat(a.dataset.score);
+    if (val === 'score-asc') return parseFloat(a.dataset.score) - parseFloat(b.dataset.score);
+    if (val === 'source') return a.dataset.source.localeCompare(b.dataset.source);
+    if (val === 'title') return a.dataset.title.localeCompare(b.dataset.title);
+    return 0;
+  });
+  arr.forEach(el => container.appendChild(el));
+}
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeSource = btn.dataset.source;
+    applyFilters();
+  });
+});
+
+sortSelect.addEventListener('change', () => { applySort(); applyFilters(); });
+searchInput.addEventListener('input', applyFilters);
+updateStats();
+</script>
+</body>
+</html>
